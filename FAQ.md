@@ -33,6 +33,10 @@ Stats / numbers in red mean the value is lower then the previous stat event (shr
 
 The graph only updates every ~1 seconds, there have probably been multiple gc events in the mean time which on average grow but the ones that are printed shrinks. Check the stats for the number of full gc events. This is also related to [useMovingAverage](#when-or-why-would-i-use-usemovingaverage)
 
+### Why isn't anything logged?
+
+Probably because your node application is too busy. Even when calling the garbage collector to run, the v8 engine might decide its too busy and postpone it
+
 ## Tips & tricks
 
 ### How can I update the graph more frequently with `gcMetric: true`
