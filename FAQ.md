@@ -37,6 +37,12 @@ The graph only updates every ~1 seconds, there have probably been multiple gc ev
 
 Probably because your node application is too busy. Even when calling the garbage collector to run, the v8 engine might decide its too busy and postpone it
 
+### My application hangs while taking a heap dump
+
+Probably it isn't really hanging, it can just take veeeery long for a heap dump and subsequent heap diff to finish. In my experience, when your app is using over `~500MB` the heap dump will take too long to wait for it. Try to trigger the gc to run more often. Either programmatically with a hook in your code or by calling the gc by the interrupt. Also you can use `useMovingAverage` to try to detect a memory leak quicker.
+
+If that also doesnt work, I am afraid you need to look for an alternative like using node's inspection protocol
+
 ## Tips & tricks
 
 ### How can I update the graph more frequently with `gcMetric: true`
