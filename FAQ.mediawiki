@@ -1,6 +1,0 @@
-= Usage =
-
-teste testetstst
-
-== Another header ==
-asdasdad asdas d
